@@ -1,6 +1,7 @@
 package nabdologyAcademy;
 import java.io.IOException;
 import java.time.Duration;
+import java.util.HashMap;
 import java.util.List;
 
 import org.openqa.selenium.By;
@@ -34,7 +35,7 @@ public class StandAloneTestModification extends BaseTest {
 	String productName = "ZARA COAT 3";
 
 	@Test(dataProvider="getData",groups= {"Purchase"})
-	public void submitOrder(String email , String password , String prodName) throws InterruptedException, IOException
+	public void submitOrder(HashMap<String,String> input) throws InterruptedException, IOException
 	{
 	//	WebDriverManager.chromedriver().setup();
 	//	ChromeDriver driver = new ChromeDriver();
@@ -45,13 +46,13 @@ public class StandAloneTestModification extends BaseTest {
 	//	landingPage.goTo();
 	//	LandingPage landingPage = launchApp();
 		
-	    ProductCatalogue productCatalogue = landingPage.loginApplication(email,password);
+	    ProductCatalogue productCatalogue = landingPage.loginApplication(input.get("email"),input.get("password"));
 	    List<WebElement> products= productCatalogue.getProductList();
-	    productCatalogue.addProductToCart(prodName);
+	    productCatalogue.addProductToCart(input.get("prodName"));
 	    // productCatalogue.goToCartPage();
 	    // CartPage cartPage = new CartPage(driver);
 	    CartPage cartPage = productCatalogue.goToCartPage();
-	    Boolean match = cartPage.VerifyProductDisplay(prodName);
+	    Boolean match = cartPage.VerifyProductDisplay(input.get("prodName"));
 	    Assert.assertTrue(match);
 	    
 	    CheckoutPage checkoutPage=  cartPage.goToCheckout();
@@ -76,6 +77,15 @@ public class StandAloneTestModification extends BaseTest {
 	@DataProvider
 	public Object[][] getData() // to return any type of data int , string , ....
 	{
-		return new Object[][]  {{"anshika@gmail.com","Iamking@000","ZARA COAT 3"},{"shetty@gmail.com","Iamking@000","ADIDAS ORIGINAL"}}; // 2D array of Objects
+		HashMap<String,String> map = new HashMap<String,String>();
+		map.put("email","anshika@gmail.com");
+		map.put("password","Iamking@000");
+		map.put("prodName","ZARA COAT 3");
+		
+		HashMap<String,String> map2 = new HashMap<String,String>();
+		map2.put("email","shetty@gmail.com");
+		map2.put("password","Iamking@000");
+		map2.put("prodName","ADIDAS ORIGINAL");
+		return new Object[][]  {{map},{map2}}; // 2D array of Objects
 	}
 }
