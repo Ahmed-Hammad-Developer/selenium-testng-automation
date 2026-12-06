@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite"  parallel="tests" thread-count="2">  <!-- for run the tests in parallel bet for mobile you need real devices to run parallel and for that the peapole use the grid-->
+	<listeners>
+		<listener class-name="TestngTest.Listeners"/>
+	</listeners>
+	<parameter name="URL" value="https://rahulshettyacademy.com/AutomationPractice/"/>  <!-- define a prameter globally-->
+	<parameter name="adminUserid" value="abcd"/>   
+	<test thread-count="5" name="Personal Loan">
+	<!-- <parameter name="URL" value="https://rahulshettyacademy.com/AutomationPractice/"/>  - define a prameter for this test folder only--> 
+    <classes>
+      <class name="TestngTest.FirstTutorial" parallel="classes" thread-count="2"> <!-- even classes could run parallelly-->
+      	<methods>
+      		<exclude name="SecondTest"/> <!-- Try include-->
+      	</methods>
+      </class>
+      
+      <class name="TestngTest.SecondTutorial"/>
+    </classes>
+  </test> <!-- Test -->
+  
+  <test name="Car Loan">
+  	<classes>
+  		<class name="TestngTest.ThirdTutorial">
+  			<methods>
+  				<execlude name="LoginAPICarLoan"/> <!-- try  <execlude name="Mobile.*"/> -->
+  			</methods>
+  		</class>
+ 	</classes>
+  </test>
+  
+  
+  
+</suite> <!-- Suite -->

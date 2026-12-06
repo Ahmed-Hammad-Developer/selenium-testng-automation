@@ -1,0 +1,8 @@
+.metadata/
+**/test-output/
+**/target/
+**/build/
+**/out/
+*.class
+*.log
+.DS_Store
