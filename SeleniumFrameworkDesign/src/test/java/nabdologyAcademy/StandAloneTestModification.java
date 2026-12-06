@@ -10,6 +10,7 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
@@ -32,8 +33,8 @@ public class StandAloneTestModification extends BaseTest {
 
 	String productName = "ZARA COAT 3";
 
-	@Test
-	public void submitOrder() throws InterruptedException, IOException
+	@Test(dataProvider="getData",groups= {"Purchase"})
+	public void submitOrder(String email , String password , String prodName) throws InterruptedException, IOException
 	{
 	//	WebDriverManager.chromedriver().setup();
 	//	ChromeDriver driver = new ChromeDriver();
@@ -44,13 +45,13 @@ public class StandAloneTestModification extends BaseTest {
 	//	landingPage.goTo();
 	//	LandingPage landingPage = launchApp();
 		
-	    ProductCatalogue productCatalogue = landingPage.loginApplication("anshika@gmail.com","Iamking@000" );
+	    ProductCatalogue productCatalogue = landingPage.loginApplication(email,password);
 	    List<WebElement> products= productCatalogue.getProductList();
-	    productCatalogue.addProductToCart(productName);
+	    productCatalogue.addProductToCart(prodName);
 	    // productCatalogue.goToCartPage();
 	    // CartPage cartPage = new CartPage(driver);
 	    CartPage cartPage = productCatalogue.goToCartPage();
-	    Boolean match = cartPage.VerifyProductDisplay(productName);
+	    Boolean match = cartPage.VerifyProductDisplay(prodName);
 	    Assert.assertTrue(match);
 	    
 	    CheckoutPage checkoutPage=  cartPage.goToCheckout();
@@ -70,5 +71,11 @@ public class StandAloneTestModification extends BaseTest {
 	    ProductCatalogue productCatalogue = landingPage.loginApplication("anshika@gmail.com","Iamking@000" );
 	    OrderPage ordersPage = productCatalogue.goToOrdersPage();
 	    Assert.assertTrue(ordersPage.VerifyOrderDisplay(productName));
+	}
+	
+	@DataProvider
+	public Object[][] getData() // to return any type of data int , string , ....
+	{
+		return new Object[][]  {{"anshika@gmail.com","Iamking@000","ZARA COAT 3"},{"shetty@gmail.com","Iamking@000","ADIDAS ORIGINAL"}}; // 2D array of Objects
 	}
 }

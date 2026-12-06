@@ -59,7 +59,7 @@ public class BaseTest {
 	}
 	
 	@AfterMethod(alwaysRun=true)
-	public void teaarDown()
+	public void tearDown()
 	{
 		driver.close();
 	}

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite parallel="tests" name="Suite"> <!-- to run it parallel-->
+<groups>
+	<run>
+		<include name="Purchase"/>
+	</run>
+</groups>
+  <test thread-count="5" name="SubmitOrder Test">
+    <classes>
+      <class name="nabdologyAcademy.StandAloneTestModification"/>
+    </classes>
+  </test> <!-- Test -->
+  
+   <test thread-count="5" name="Error Vaildations TesT">
+    <classes>
+      <class name="nabdologyAcademy.ErrorValidations"/>
+    </classes>
+  </test> <!-- Test -->
+  
+
+  
+</suite> <!-- Suite -->
