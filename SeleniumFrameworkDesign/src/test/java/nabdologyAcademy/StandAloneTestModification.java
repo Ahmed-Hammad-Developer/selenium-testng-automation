@@ -18,15 +18,23 @@ import nabdologyAcademy.pageobjects.CartPage;
 import nabdologyAcademy.pageobjects.CheckoutPage;
 import nabdologyAcademy.pageobjects.ConfirmationPage;
 import nabdologyAcademy.pageobjects.LandingPage;
+import nabdologyAcademy.pageobjects.OrderPage;
 import nabdologyAcademy.pageobjects.ProductCatalogue;
 
+/*
+ * Test Strategy 
+ * When you are going to design framework you need to setup 
+ * this meeting internally within you on deciding how to write 
+ * tests in different files, How to segregate them and aggregate them
+ * and what is our definition of done in bringing this test cases
+ * */
 public class StandAloneTestModification extends BaseTest {
 
+	String productName = "ZARA COAT 3";
 
 	@Test
 	public void submitOrder() throws InterruptedException, IOException
 	{
-		String productName = "ZARA COAT 3";
 	//	WebDriverManager.chromedriver().setup();
 	//	ChromeDriver driver = new ChromeDriver();
 	//	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
@@ -34,9 +42,9 @@ public class StandAloneTestModification extends BaseTest {
 	//	driver.get("https://rahulshettyacademy.com/client");
 	//	LandingPage landingPage = new LandingPage(driver);
 	//	landingPage.goTo();
-		LandingPage landingPage = launchApp();
-		landingPage.loginApplication("anshika@gmail.com","Iamking@000" );
-	    ProductCatalogue productCatalogue = new ProductCatalogue(driver);
+	//	LandingPage landingPage = launchApp();
+		
+	    ProductCatalogue productCatalogue = landingPage.loginApplication("anshika@gmail.com","Iamking@000" );
 	    List<WebElement> products= productCatalogue.getProductList();
 	    productCatalogue.addProductToCart(productName);
 	    // productCatalogue.goToCartPage();
@@ -50,7 +58,17 @@ public class StandAloneTestModification extends BaseTest {
 	    ConfirmationPage  confirmationPage = checkoutPage.submitOrder();
 	    String confirmMsg = confirmationPage.getConfirmationMessage();
 	    Assert.assertTrue(confirmMsg.equalsIgnoreCase("THANKYOU FOR THE ORDER."));
-		driver.close();
+		//driver.close();
 	}
+	
+	// to verify ZARA COAT 3 is displaying in orders page
+	@Test(dependsOnMethods= {"submitOrder"})
+	public void orderHistoryTest() throws InterruptedException, IOException
+	{
+		// "ZARA COAT 3" 
 
+	    ProductCatalogue productCatalogue = landingPage.loginApplication("anshika@gmail.com","Iamking@000" );
+	    OrderPage ordersPage = productCatalogue.goToOrdersPage();
+	    Assert.assertTrue(ordersPage.VerifyOrderDisplay(productName));
+	}
 }

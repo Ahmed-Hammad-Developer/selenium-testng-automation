@@ -7,6 +7,8 @@ import java.util.Properties;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.AfterMethod;
+import org.testng.annotations.BeforeMethod;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import nabdologyAcademy.pageobjects.LandingPage;
@@ -14,6 +16,7 @@ import nabdologyAcademy.pageobjects.LandingPage;
 public class BaseTest {
 
 	public WebDriver driver;
+	public LandingPage landingPage;
 	public WebDriver intializeDriver() throws IOException
 	{
 		// properties class
@@ -44,13 +47,21 @@ public class BaseTest {
 		driver.manage().window().maximize();
 		return driver ; 
 	}
+	
+	
+	@BeforeMethod(alwaysRun=true)  //to run it with any group to be generic for any group
 	public LandingPage launchApp() throws IOException
 	{
 		 driver = intializeDriver();
-		 LandingPage landingPage = new LandingPage(driver);
+		 landingPage = new LandingPage(driver);
 		 landingPage.goTo();
-		 
 		 return landingPage;
+	}
+	
+	@AfterMethod(alwaysRun=true)
+	public void teaarDown()
+	{
+		driver.close();
 	}
 }
 

@@ -43,8 +43,6 @@ public class LandingPage extends AbstractComponent{
 		submit.click();
 		ProductCatalogue productCatalogue = new ProductCatalogue(driver);
 		return productCatalogue;
-		
-		
 	}
 	
 	public String getErrorMessage()
