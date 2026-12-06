@@ -61,6 +61,13 @@
 	    <artifactId>webdrivermanager</artifactId>
 	    <version>6.4.0</version>
 	</dependency>
+	
+	<!-- Source: https://mvnrepository.com/artifact/tools.jackson.core/jackson-databind -->
+	<dependency>
+	    <groupId>tools.jackson.core</groupId>
+	    <artifactId>jackson-databind</artifactId>
+	    <version>3.3.0</version>
+	</dependency>
   </dependencies>
 
   <build>

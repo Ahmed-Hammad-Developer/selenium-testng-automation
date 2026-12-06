@@ -1,8 +1,12 @@
 package nabdologyAcademy.TestComponents;
 
+import java.io.File;
 import java.io.FileInputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Properties;
 
 import org.openqa.selenium.WebDriver;
@@ -10,7 +14,11 @@ import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+
 import io.github.bonigarcia.wdm.WebDriverManager;
+import org.apache.commons.io.FileUtils;
 import nabdologyAcademy.pageobjects.LandingPage;
 
 public class BaseTest {
@@ -48,6 +56,18 @@ public class BaseTest {
 		return driver ; 
 	}
 	
+	public List<HashMap<String, String>> getJsonDataToMap(String filePath) throws IOException
+	{
+		//read json to string
+		String jsonContent = FileUtils.readFileToString(new File(filePath),
+				StandardCharsets.UTF_8);
+
+		//String to HashMap- Jackson Databind
+		ObjectMapper mapper = new ObjectMapper();
+		List<HashMap<String, String>> data = mapper.readValue(jsonContent, new TypeReference<List<HashMap<String, String>>>() {
+		});
+		return data;
+	}
 	
 	@BeforeMethod(alwaysRun=true)  //to run it with any group to be generic for any group
 	public LandingPage launchApp() throws IOException
@@ -63,5 +83,6 @@ public class BaseTest {
 	{
 		driver.close();
 	}
+	
 }
 

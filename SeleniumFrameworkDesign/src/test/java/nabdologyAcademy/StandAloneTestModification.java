@@ -75,17 +75,25 @@ public class StandAloneTestModification extends BaseTest {
 	}
 	
 	@DataProvider
-	public Object[][] getData() // to return any type of data int , string , ....
+	public Object[][] getData() throws IOException
 	{
-		HashMap<String,String> map = new HashMap<String,String>();
-		map.put("email","anshika@gmail.com");
-		map.put("password","Iamking@000");
-		map.put("prodName","ZARA COAT 3");
-		
-		HashMap<String,String> map2 = new HashMap<String,String>();
-		map2.put("email","shetty@gmail.com");
-		map2.put("password","Iamking@000");
-		map2.put("prodName","ADIDAS ORIGINAL");
-		return new Object[][]  {{map},{map2}}; // 2D array of Objects
+	    List<HashMap<String, String>> data = getJsonDataToMap(
+	            System.getProperty("user.dir") + "//src//test//java//nabdologyAcademy//data//PurchaseOrder.json");
+	    return new Object[][] { { data.get(0) }, { data.get(1) } };
 	}
+
+//	@DataProvider
+//	public Object[][] getData() // to return any type of data int , string , ....
+//	{
+//		HashMap<String,String> map = new HashMap<String,String>();
+//		map.put("email","anshika@gmail.com");
+//		map.put("password","Iamking@000");
+//		map.put("prodName","ZARA COAT 3");
+//		
+//		HashMap<String,String> map2 = new HashMap<String,String>();
+//		map2.put("email","shetty@gmail.com");
+//		map2.put("password","Iamking@000");
+//		map2.put("prodName","ADIDAS ORIGINAL");
+//		return new Object[][]  {{map},{map2}}; // 2D array of Objects
+//	}
 }
