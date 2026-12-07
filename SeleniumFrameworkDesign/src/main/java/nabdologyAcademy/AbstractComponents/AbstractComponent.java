@@ -61,7 +61,7 @@ public class AbstractComponent {
 	}
 	public void waitForElementToDisappear(WebElement ele) throws InterruptedException
 	{
-		Thread.sleep(1000);
+		Thread.sleep(3000);
 //		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
 //		wait.until(ExpectedConditions.invisibilityOf(ele));
 

@@ -15,6 +15,8 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
@@ -38,8 +40,9 @@ public class BaseTest {
 		FileInputStream fis = new FileInputStream(System.getProperty("user.dir") + "\\src\\main\\java\\nabdologyAcademy\\resources\\GlobalData.properties");
 		// System.getProperty("user.dir") -> get the project dir dynamically so you don't provide the static path 
 		prop.load(fis);
-		String browserName = prop.getProperty("browser");
 		
+		// read the variable from maven first if not empty -> run from maven cli $ mvn test -PRegression -Dbrowser=firefox
+		String browserName = System.getProperty("browser") != null ? System.getProperty("browser") : prop.getProperty("browser");
 		if(browserName.equalsIgnoreCase("chrome"))
 		{
 			//Chrome setup
@@ -50,9 +53,17 @@ public class BaseTest {
 			options.addArguments("--incognito"); // or --guest 
 			driver = new ChromeDriver(options);
 		}
-		else if(browserName.equalsIgnoreCase("firfox"))
+		else if(browserName.equalsIgnoreCase("firefox"))
 		{
+//			System.setProperty("webdriver.gecko.driver", "C:/Users/ahmed/Documents/My_Tools/geckodriver-v0.37.1-win64/geckodriver.exe");
+//			FirefoxOptions options = new FirefoxOptions();
+//			options.addArguments("-private");
+//			driver = new FirefoxDriver(options);
+			WebDriverManager.firefoxdriver().setup();
 			//fireFox setup
+			FirefoxOptions options = new FirefoxOptions();
+			options.addArguments("-private");
+			driver = new FirefoxDriver(options);
 		}
 		else if(browserName.equalsIgnoreCase("edge"))
 		{
