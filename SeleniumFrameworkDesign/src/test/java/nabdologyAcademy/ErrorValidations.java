@@ -14,6 +14,7 @@ import org.testng.annotations.Test;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
 import nabdologyAcademy.TestComponents.BaseTest;
+import nabdologyAcademy.TestComponents.Retry;
 import nabdologyAcademy.pageobjects.CartPage;
 import nabdologyAcademy.pageobjects.CheckoutPage;
 import nabdologyAcademy.pageobjects.ConfirmationPage;
@@ -23,7 +24,7 @@ import nabdologyAcademy.pageobjects.ProductCatalogue;
 public class ErrorValidations extends BaseTest {
 
 
-	@Test(groups= {"ErrorHandling"})
+	@Test(groups= {"ErrorHandling"},retryAnalyzer=Retry.class)
 	public void loginErrorValidation() throws InterruptedException, IOException
 	{
 		landingPage.loginApplication("anshika@gmail.com","Iamking@00" );
