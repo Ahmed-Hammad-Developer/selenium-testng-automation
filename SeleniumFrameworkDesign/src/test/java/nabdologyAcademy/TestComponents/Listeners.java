@@ -20,6 +20,7 @@ public class Listeners extends BaseTest implements ITestListener {
 	
 	  ExtentReports extent = ExtentReporterNG.getReportObject();
 	  ExtentTest test ;
+	  ThreadLocal<ExtentTest> extentTest = new ThreadLocal<ExtentTest>(); // Thread safe:no matter if you run concurrently each object creation have its own thread so it won't interrupt the other overriding variable
 	  /**
 	   * Invoked each time before a test will be invoked. The <code>ITestResult</code> is only partially
 	   * filled with the references to class, method, start millis and status.
@@ -27,11 +28,19 @@ public class Listeners extends BaseTest implements ITestListener {
 	   * @param result the partially filled <code>ITestResult</code>
 	   * @see ITestResult#STARTED
 	   */
+	  
+	  /* in parallel execution -> test , then overwrite with anther test -> concurrency issue here where multiple tests trying to access one
+	   * single variable which is keeping overridden
+	   * 
+	   * Solution by ThreadLocal in java for thread safe
+	   */
+	  
 	   @Override
 	   public void onTestStart(ITestResult result) {
 	    // not implemented
 		   test = extent.createTest(result.getMethod().getMethodName()); // we want that test method which is being executed , I want tiltle of the method name but not class name to grape the name
-	  }
+		   extentTest.set(test); // assign unique thread id (ErrorValidationTest)->test , in the behind the sense as a map 
+	   }
 
 	  /**
 	   * Invoked each time a test succeeds.
@@ -43,7 +52,7 @@ public class Listeners extends BaseTest implements ITestListener {
 	   public void onTestSuccess(ITestResult result) {
 	    // not implemented
 		 System.out.println("I successfuly executed Listeners pass code");
-		 test.log(Status.PASS,"Test Passed");
+		 extentTest.get().log(Status.PASS,"Test Passed");
 	  }
 
 	  /**
@@ -58,7 +67,7 @@ public class Listeners extends BaseTest implements ITestListener {
 		// screen shout code 
 		// log the response if the API is failed   
 		System.out.println("test case faild we will record the issue for " + result.getName());
-		test.fail(result.getThrowable());
+		extentTest.get().fail(result.getThrowable());
 		/*
 		 * Note , I can not use the test method to get the driver because fields are associated in class level
 		 * but not method level
@@ -90,7 +99,7 @@ public class Listeners extends BaseTest implements ITestListener {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-		test.addScreenCaptureFromPath(filePath,result.getMethod().getMethodName());
+		extentTest.get().addScreenCaptureFromPath(filePath,result.getMethod().getMethodName());
 	  }
 
 	  /**

@@ -7,12 +7,14 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Properties;
 
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 
@@ -43,7 +45,10 @@ public class BaseTest {
 			//Chrome setup
 			WebDriverManager.chromedriver().setup();
 			//ChromeDriver driver = new ChromeDriver();
-			driver = new ChromeDriver();
+			/*The "Change your password" popup is blocking Selenium's click on Add To Cart or Cart until it is dismissed , open the browser in guest or icognito*/
+			ChromeOptions options = new ChromeOptions();
+			options.addArguments("--incognito"); // or --guest 
+			driver = new ChromeDriver(options);
 		}
 		else if(browserName.equalsIgnoreCase("firfox"))
 		{

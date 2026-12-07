@@ -27,7 +27,7 @@ public class ErrorValidations extends BaseTest {
 	public void loginErrorValidation() throws InterruptedException, IOException
 	{
 		landingPage.loginApplication("anshika@gmail.com","Iamking@00" );
-	    Assert.assertEquals("Incorrect email or password.",landingPage.getErrorMessage() );
+	    Assert.assertEquals("Incorrect email  password.",landingPage.getErrorMessage() ); // enforce the fail to see the screenshot
 	}
 	
 	@Test

@@ -64,7 +64,7 @@ public class StandAloneTestModification extends BaseTest {
 	    // CartPage cartPage = new CartPage(driver);
 	    CartPage cartPage = productCatalogue.goToCartPage();
 	    Boolean match = cartPage.VerifyProductDisplay(input.get("prodName"));
-	    Assert.assertTrue(match);
+	    Assert.assertTrue(match, "Product not found in cart: " + input.get("prodName"));
 	    
 	    CheckoutPage checkoutPage=  cartPage.goToCheckout();
 	    checkoutPage.selectCountry("india");
