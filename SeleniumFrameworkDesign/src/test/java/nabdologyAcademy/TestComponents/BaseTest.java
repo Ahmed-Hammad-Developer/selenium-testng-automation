@@ -54,10 +54,16 @@ public class BaseTest {
 			options.addArguments("--incognito"); // or --guest 
 			if(browserName.contains("headless"))
 			{
-				options.addArguments("headless"); // headless mode
+				options.addArguments("--headless=new"); // headless mode
+				driver = new ChromeDriver(options);
+				driver.manage().window().setSize(new Dimension(1440,900)); // help to run in full screen 
 			}
-			driver = new ChromeDriver(options);
-			driver.manage().window().setSize(new Dimension(1440,900)); // help to run in full screen 
+			else
+			{
+				driver = new ChromeDriver(options);
+				driver.manage().window().maximize();
+			}
+
 		}
 		else if(browserName.equalsIgnoreCase("firefox")) //exact match
 		{
@@ -70,13 +76,14 @@ public class BaseTest {
 			FirefoxOptions options = new FirefoxOptions();
 			options.addArguments("-private");
 			driver = new FirefoxDriver(options);
+			driver.manage().window().maximize();
+
 		}
 		else if(browserName.equalsIgnoreCase("edge"))
 		{
 			//edge setup
 		}
 		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
-		driver.manage().window().maximize();
 		return driver ; 
 	}
 	
