@@ -10,6 +10,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Properties;
 
+import org.openqa.selenium.Dimension;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
@@ -43,7 +44,7 @@ public class BaseTest {
 		
 		// read the variable from maven first if not empty -> run from maven cli $ mvn test -PRegression -Dbrowser=firefox
 		String browserName = System.getProperty("browser") != null ? System.getProperty("browser") : prop.getProperty("browser");
-		if(browserName.equalsIgnoreCase("chrome"))
+		if(browserName.contains("chrome")) // maven cli $ mvn test -PRegression -Dbrowser=chromeheadless
 		{
 			//Chrome setup
 			WebDriverManager.chromedriver().setup();
@@ -51,9 +52,14 @@ public class BaseTest {
 			/*The "Change your password" popup is blocking Selenium's click on Add To Cart or Cart until it is dismissed , open the browser in guest or icognito*/
 			ChromeOptions options = new ChromeOptions();
 			options.addArguments("--incognito"); // or --guest 
+			if(browserName.contains("headless"))
+			{
+				options.addArguments("headless"); // headless mode
+			}
 			driver = new ChromeDriver(options);
+			driver.manage().window().setSize(new Dimension(1440,900)); // help to run in full screen 
 		}
-		else if(browserName.equalsIgnoreCase("firefox"))
+		else if(browserName.equalsIgnoreCase("firefox")) //exact match
 		{
 //			System.setProperty("webdriver.gecko.driver", "C:/Users/ahmed/Documents/My_Tools/geckodriver-v0.37.1-win64/geckodriver.exe");
 //			FirefoxOptions options = new FirefoxOptions();

@@ -41,6 +41,9 @@ import nabdologyAcademy.pageobjects.ProductCatalogue;
  * as an integration to implement parameterization data driven testing in your framework
  * 
  * */
+
+
+// To Integrate with jenkins -> $ java -jar jenkins.war -httpPort=9090
 public class StandAloneTestModification extends BaseTest {
 
 	String productName = "ZARA COAT 3";
@@ -80,7 +83,7 @@ public class StandAloneTestModification extends BaseTest {
 	{
 		// "ZARA COAT 3" 
 
-	    ProductCatalogue productCatalogue = landingPage.loginApplication("anshika@gmail.com","Iamking@000" );
+	    ProductCatalogue productCatalogue = landingPage.loginApplication("aly.developer99@gmail.com","CT@Ham2027" );
 	    OrderPage ordersPage = productCatalogue.goToOrdersPage();
 	    Assert.assertTrue(ordersPage.VerifyOrderDisplay(productName));
 	}
@@ -92,7 +95,7 @@ public class StandAloneTestModification extends BaseTest {
 	{
 	    List<HashMap<String, String>> data = getJsonDataToMap(
 	            System.getProperty("user.dir") + "//src//test//java//nabdologyAcademy//data//PurchaseOrder.json");
-	    return new Object[][] { { data.get(0) }, { data.get(1) } };
+	    return new Object[][] { { data.get(1) }, { data.get(0) } };
 	}
 
 //	@DataProvider

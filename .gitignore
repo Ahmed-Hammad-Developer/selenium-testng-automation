@@ -5,4 +5,10 @@
 **/out/
 *.class
 *.log
-.DS_Store
+.settings/
+.classpath
+.project
+.factorypath
+.idea/
+*.iml
+*.DS_Store
