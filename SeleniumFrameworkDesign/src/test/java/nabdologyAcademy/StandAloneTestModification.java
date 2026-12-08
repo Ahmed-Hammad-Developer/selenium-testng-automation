@@ -40,6 +40,9 @@ import nabdologyAcademy.pageobjects.ProductCatalogue;
  * Explain step by step How you are driving the data from the external files and utilizing testng data provider 
  * as an integration to implement parameterization data driven testing in your framework
  * 
+ * 
+ * we use ngrok to map the local ip to public ip for ci/cd setup
+ * 
  * */
 
 
