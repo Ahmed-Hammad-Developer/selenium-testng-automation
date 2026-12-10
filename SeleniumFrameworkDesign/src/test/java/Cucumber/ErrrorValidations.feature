@@ -5,7 +5,7 @@ Feature: Error validation
   I want to use this template for my feature file
 
   # Scenario-level tag: Allows running just this negative test via Cucumber tags
-  @tag2
+  @ErrorValidation
   # 'Scenario Outline' runs this negative test for each invalid credential row in Examples
   Scenario Outline: Title of your scenario outline
     # Reuses the existing @Given("I landed on Ecommerce Page") step definition—no duplicate Java code needed!

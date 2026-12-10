@@ -127,6 +127,23 @@
       </build>
     </profile>
 	
+	 <profile>
+      <id>CucumberTest</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId> <!-- For maven integration-->
+            <artifactId>maven-surefire-plugin</artifactId>
+            <version>3.5.4</version>
+            <configuration>
+              <includes>
+                <include>**/TestNGTestRunner.java</include> <!-- ** means any folder-->
+              </includes>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
 	
 </profiles>
 

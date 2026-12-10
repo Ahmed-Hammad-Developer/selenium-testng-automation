@@ -10,7 +10,7 @@ Feature: Purchase the order from Ecommerce Website
     Given I landed on Ecommerce Page
 
   # Scenario-level tag: Targets only this specific Scenario Outline when filtering in TestNGRunner
-  @tag2
+  @Regression
   # 'Scenario Outline' enables Data-Driven Testing by running this scenario once for every row in 'Examples'
   Scenario Outline: Positive Test of Submitting the order
 
