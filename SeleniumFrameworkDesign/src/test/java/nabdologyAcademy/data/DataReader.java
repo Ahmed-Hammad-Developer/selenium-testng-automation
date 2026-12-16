@@ -11,8 +11,10 @@ import org.apache.commons.io.FileUtils;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
+/** Utility for loading purchase datasets from the project's JSON data file. */
 public class DataReader {
 	
+	/** Returns each JSON record as a map keyed by its field name. */
 	public List<HashMap<String, String>> getJsonDataToMap() throws IOException {
         // read json to string
         String jsonContent = FileUtils.readFileToString(

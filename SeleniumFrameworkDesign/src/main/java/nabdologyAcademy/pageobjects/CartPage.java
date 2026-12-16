@@ -9,6 +9,7 @@ import org.openqa.selenium.support.PageFactory;
 
 import nabdologyAcademy.AbstractComponents.AbstractComponent;
 
+/** Page object for checking cart contents and proceeding to checkout. */
 public class CartPage extends AbstractComponent {
 	WebDriver driver;
 
@@ -25,12 +26,14 @@ public class CartPage extends AbstractComponent {
 
 	}
 
+	/** Returns whether the cart contains a product with the given name. */
 	public Boolean VerifyProductDisplay(String productName) {
 		Boolean match = cartProducts.stream().anyMatch(product -> product.getText().equalsIgnoreCase(productName));
 		return match;
 
 	}
 
+	/** Opens checkout and returns its page object. */
 	public CheckoutPage goToCheckout() {
 		checkoutEle.click();
 		return new CheckoutPage(driver);

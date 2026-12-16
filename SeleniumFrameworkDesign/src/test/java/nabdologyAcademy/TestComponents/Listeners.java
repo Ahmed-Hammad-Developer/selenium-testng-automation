@@ -16,6 +16,7 @@ import com.aventstack.extentreports.Status;
 import nabdologyAcademy.resources.ExtentReporterNG;
 
 //ITestListener interface which implements testng listeners
+/** Connects TestNG lifecycle events to ExtentReports and failure screenshots. */
 public class Listeners extends BaseTest implements ITestListener {
 	
 	  ExtentReports extent = ExtentReporterNG.getReportObject();
@@ -158,4 +159,3 @@ public class Listeners extends BaseTest implements ITestListener {
 		   extent.flush(); // to finally grape the report and generate it
 	  }
 }
-

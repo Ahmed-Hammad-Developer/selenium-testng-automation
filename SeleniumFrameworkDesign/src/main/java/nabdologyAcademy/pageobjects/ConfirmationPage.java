@@ -8,6 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 import nabdologyAcademy.AbstractComponents.AbstractComponent;
 
 
+/** Page object for the completed-order confirmation screen. */
 public class ConfirmationPage extends AbstractComponent{
 
 	
@@ -24,6 +25,7 @@ public class ConfirmationPage extends AbstractComponent{
 	@FindBy(css = ".hero-primary")
 	WebElement confirmationMessage;
 	
+	/** Returns the confirmation text displayed after submitting an order. */
 	public String getConfirmationMessage()
 	{
 		CheckoutPage cp = new CheckoutPage(driver);	

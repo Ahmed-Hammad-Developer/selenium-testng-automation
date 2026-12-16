@@ -14,6 +14,9 @@ import nabdologyAcademy.pageobjects.CartPage;
 import nabdologyAcademy.pageobjects.OrderPage;
 
 
+/**
+ * Common WebDriver utilities and navigation shared by all page objects.
+ */
 public class AbstractComponent {
 	
 	WebDriver driver;
@@ -32,6 +35,7 @@ public class AbstractComponent {
 	WebElement orderHeader;
 
 
+	/** Waits until an element located by {@code findBy} is visible. */
 	public void waitForElementToAppear(By findBy) {
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
@@ -39,6 +43,7 @@ public class AbstractComponent {
 
 	}
 	
+	/** Waits until the supplied page-factory element is visible. */
 	public void waitForWebElementToAppear(WebElement findBy) {
 
 		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(5));
@@ -46,24 +51,27 @@ public class AbstractComponent {
 
 	}
 	
+	/** Waits for the global loading overlay to clear, then opens the cart. */
 	public CartPage goToCartPage()
 	{
+		waitForElementToDisappear(By.cssSelector(".ngx-spinner-overlay"));
 		cartHeader.click();
 		CartPage cartPage = new CartPage(driver);
 		return cartPage;
 	}
 	
+	/** Opens the order-history page and returns its page object. */
 	public OrderPage goToOrdersPage()
 	{
 		orderHeader.click();
 		OrderPage orderPage = new OrderPage(driver);
 		return orderPage;
 	}
-	public void waitForElementToDisappear(WebElement ele) throws InterruptedException
+	/** Waits until a matching element is hidden or removed from the page. */
+	public void waitForElementToDisappear(By locator)
 	{
-		Thread.sleep(3000);
-//		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(2));
-//		wait.until(ExpectedConditions.invisibilityOf(ele));
+		WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+		wait.until(ExpectedConditions.invisibilityOfElementLocated(locator));
 
 	}
 

@@ -9,8 +9,10 @@ import com.aventstack.extentreports.ExtentReports;
 import com.aventstack.extentreports.ExtentTest;
 import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
+/** Builds the ExtentReports instance and configures its HTML output location. */
 public class ExtentReporterNG {
 
+	/** Creates and configures the shared ExtentReports object used by listeners. */
 	public static ExtentReports getReportObject() // to access the method without even declaring object of this class
 	{
 	    String path = System.getProperty("user.dir") + "//reports//index.html";

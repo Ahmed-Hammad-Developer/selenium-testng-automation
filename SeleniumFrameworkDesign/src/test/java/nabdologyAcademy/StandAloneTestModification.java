@@ -26,6 +26,7 @@ import nabdologyAcademy.pageobjects.ConfirmationPage;
 import nabdologyAcademy.pageobjects.LandingPage;
 import nabdologyAcademy.pageobjects.OrderPage;
 import nabdologyAcademy.pageobjects.ProductCatalogue;
+import nabdologyAcademy.pageobjects.RegistrationPage;
 
 /*
  * Test Strategy 
@@ -47,13 +48,21 @@ import nabdologyAcademy.pageobjects.ProductCatalogue;
 
 
 // To Integrate with jenkins -> $ java -jar jenkins.war -httpPort=9090
+/** Data-driven purchase tests and an order-history check using the shared fixture. */
 public class StandAloneTestModification extends BaseTest {
 
 	String productName = "ZARA COAT 3";
 
+	/** Exercises registration navigation, login, cart, checkout, and confirmation. */
 	@Test(dataProvider="getData",groups= {"Purchase"})
 	public void submitOrder(HashMap<String,String> input) throws InterruptedException, IOException
 	{
+		RegistrationPage registrationPage = new RegistrationPage(driver);
+		registrationPage.goTo();
+		String email = "testuser" + System.currentTimeMillis() + "@example.com";
+		registrationPage.registerApplication("Test", "User", email, "1234567890", "Engineer",
+				"Male", "Test@123", "Test@123");
+
 	//	WebDriverManager.chromedriver().setup();
 	//	ChromeDriver driver = new ChromeDriver();
 	//	driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
@@ -62,7 +71,7 @@ public class StandAloneTestModification extends BaseTest {
 	//	LandingPage landingPage = new LandingPage(driver);
 	//	landingPage.goTo();
 	//	LandingPage landingPage = launchApp();
-		
+		landingPage.goTo();
 	    ProductCatalogue productCatalogue = landingPage.loginApplication(input.get("email"),input.get("password"));
 	    List<WebElement> products= productCatalogue.getProductList();
 	    productCatalogue.addProductToCart(input.get("prodName"));
@@ -81,6 +90,7 @@ public class StandAloneTestModification extends BaseTest {
 	}
 	
 	// to verify ZARA COAT 3 is displaying in orders page
+	/** Confirms the purchased product appears in the account's order history. */
 	@Test(dependsOnMethods= {"submitOrder"})
 	public void orderHistoryTest() throws InterruptedException, IOException
 	{
@@ -93,6 +103,7 @@ public class StandAloneTestModification extends BaseTest {
 	
 	//Extent Reports -
 	
+	/** Loads purchase cases from PurchaseOrder.json for TestNG parameterization. */
 	@DataProvider
 	public Object[][] getData() throws IOException
 	{

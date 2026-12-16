@@ -28,10 +28,18 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 import org.apache.commons.io.FileUtils;
 import nabdologyAcademy.pageobjects.LandingPage;
 
+/**
+ * Shared TestNG fixture for browser setup, application navigation, data loading,
+ * screenshots, and browser cleanup.
+ */
 public class BaseTest {
 
 	public WebDriver driver;
 	public LandingPage landingPage;
+	/**
+	 * Loads the default browser from GlobalData.properties, applies any
+	 * {@code -Dbrowser=} override, and creates the matching WebDriver.
+	 */
 	public WebDriver intializeDriver() throws IOException
 	{
 		// properties class
@@ -87,6 +95,7 @@ public class BaseTest {
 		return driver ; 
 	}
 	
+	/** Reads a JSON array of objects into maps for use by TestNG data providers. */
 	public List<HashMap<String, String>> getJsonDataToMap(String filePath) throws IOException
 	{
 		//read json to string
@@ -100,6 +109,7 @@ public class BaseTest {
 		return data;
 	}
 	
+	/** Saves a browser screenshot in the project's reports directory. */
 	public String getScreenshot(String testCaseName, WebDriver driver) throws IOException
 	{
 		TakesScreenshot ts = (TakesScreenshot)driver;
@@ -110,6 +120,7 @@ public class BaseTest {
 	}
 	
 	@BeforeMethod(alwaysRun=true)  //to run it with any group to be generic for any group
+	/** TestNG setup hook: creates the driver and opens the client login page. */
 	public LandingPage launchApp() throws IOException
 	{
 		 driver = intializeDriver();
@@ -119,10 +130,10 @@ public class BaseTest {
 	}
 	
 	@AfterMethod(alwaysRun=true)
+	/** TestNG cleanup hook that closes the browser after each test method. */
 	public void tearDown()
 	{
 		driver.close();
 	}
 	
 }
-

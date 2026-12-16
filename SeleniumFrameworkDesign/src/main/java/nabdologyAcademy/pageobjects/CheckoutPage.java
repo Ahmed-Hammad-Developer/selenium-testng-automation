@@ -11,6 +11,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import nabdologyAcademy.AbstractComponents.AbstractComponent;
 
 
+/** Page object for selecting a delivery country and submitting an order. */
 public class CheckoutPage extends AbstractComponent {
 
 	WebDriver driver;
@@ -33,6 +34,7 @@ public class CheckoutPage extends AbstractComponent {
 
 	private By results = By.cssSelector(".ta-results");
 
+	/** Searches for a country and selects the matching suggestion. */
 	public void selectCountry(String countryName) {
 		Actions a = new Actions(driver);
 		a.sendKeys(country, countryName).build().perform();
@@ -40,6 +42,7 @@ public class CheckoutPage extends AbstractComponent {
 		selectCountry.click();
 	}
 	
+	/** Submits checkout and returns the resulting confirmation page object. */
 	public ConfirmationPage submitOrder()
 	{
 		submit.click();

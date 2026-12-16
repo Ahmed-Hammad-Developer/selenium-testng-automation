@@ -9,6 +9,10 @@ package nabdologyAcademy.TestComponents;
 import org.testng.IRetryAnalyzer;
 import org.testng.ITestResult;
 
+/**
+ * TestNG retry policy used by selected tests to make one additional attempt
+ * after a failure.
+ */
 public class Retry implements IRetryAnalyzer {
 
 	int count = 0;

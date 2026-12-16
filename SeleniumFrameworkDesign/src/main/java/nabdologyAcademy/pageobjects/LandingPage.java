@@ -8,6 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 
 import nabdologyAcademy.AbstractComponents.AbstractComponent;
 
+/** Page object for the ecommerce login screen. */
 public class LandingPage extends AbstractComponent{
 
 	WebDriver driver;
@@ -36,6 +37,7 @@ public class LandingPage extends AbstractComponent{
 	WebElement errorMessage;
 
 	
+	/** Enters the credentials, submits the login form, and returns the catalogue page. */
 	public ProductCatalogue loginApplication(String email,String password)
 	{
 		userEmail.sendKeys(email);
@@ -45,12 +47,14 @@ public class LandingPage extends AbstractComponent{
 		return productCatalogue;
 	}
 	
+	/** Waits for and returns the login error message. */
 	public String getErrorMessage()
 	{
 		waitForWebElementToAppear(errorMessage);
 		return errorMessage.getText();
 	}
 	
+	/** Navigates to the ecommerce application's login page. */
 	public void goTo()
 	{
 		driver.get("https://rahulshettyacademy.com/client");

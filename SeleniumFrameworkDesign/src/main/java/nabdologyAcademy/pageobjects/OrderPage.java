@@ -11,6 +11,7 @@ import nabdologyAcademy.AbstractComponents.AbstractComponent;
 
 
 
+/** Page object for verifying products in the customer's order history. */
 public class OrderPage extends AbstractComponent {
 	WebDriver driver;
 
@@ -27,6 +28,7 @@ public class OrderPage extends AbstractComponent {
 
 	}
 
+	/** Returns whether order history contains the given product. */
 	public Boolean VerifyOrderDisplay(String productName) {
 		Boolean match = productNames.stream().anyMatch(product -> product.getText().equalsIgnoreCase(productName));
 		return match;

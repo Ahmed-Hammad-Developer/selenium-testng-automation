@@ -21,9 +21,11 @@ import nabdologyAcademy.pageobjects.ConfirmationPage;
 import nabdologyAcademy.pageobjects.LandingPage;
 import nabdologyAcademy.pageobjects.ProductCatalogue;
 
+/** Negative tests for invalid login credentials and product/cart validation. */
 public class ErrorValidations extends BaseTest {
 
 
+	/** Verifies the application displays its expected message for invalid login. */
 	@Test(groups= {"ErrorHandling"},retryAnalyzer=Retry.class)
 	public void loginErrorValidation() throws InterruptedException, IOException
 	{
@@ -31,6 +33,7 @@ public class ErrorValidations extends BaseTest {
 	    Assert.assertEquals("Incorrect email or password.",landingPage.getErrorMessage() ); // enforce the fail to see the screenshot
 	}
 	
+	/** Confirms a different product is not reported as present in the cart. */
 	@Test
 	public void productErrorValidation() throws InterruptedException, IOException
 	{
