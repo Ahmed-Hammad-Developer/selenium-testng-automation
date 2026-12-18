@@ -73,47 +73,57 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.devtools.DevTools;
 
+/**
+ * Demonstrates the raw Selenium CDP command API.
+ *
+ * <p>Unlike a typed CDP wrapper, {@code executeCdpCommand} accepts a protocol
+ * command name and a parameter map. This is useful for CDP commands that are
+ * not represented by a Selenium Java convenience method.
+ *
+ * <p>The example applies mobile viewport emulation, opens the Angular demo,
+ * expands the collapsed navigation, and clicks the Library link.
+ */
 public class CdpCommandsTest {
 
 	public static void main(String[] args) throws InterruptedException {
-		// TODO Auto-generated method stub
-
-		// Explicitly sets the path to the ChromeDriver binary on the machine.
-		// Note: Update this path to match your OS/file location (e.g., chromedriver.exe on Windows).
+		// ChromeDriver must match the installed Chrome browser version.
 		System.setProperty("webdriver.chrome.driver",
-				"C:/Users/ahmed/Documents/My_Tools/chromedriver-win64/chromedriver.exe"); // key and value
+				"C:/Users/ahmed/Documents/My_Tools/chromedriver-win64/chromedriver.exe");
 
-
-		// Launches Chrome using ChromeDriver (which extends ChromiumDriver and supports CDP).
 		ChromeDriver driver = new ChromeDriver();
+		try {
+			// ChromeDriver exposes a DevTools connection through ChromiumDriver.
+			DevTools devTools = driver.getDevTools();
+			devTools.createSession();
 
-		// Initializes a Chrome DevTools instance and opens a DevTools session for the browser.
-		DevTools devTools = driver.getDevTools();
-		devTools.createSession();
+			// Build the parameter map expected by the CDP Emulation domain.
+			// Width and height are CSS-pixel viewport dimensions.
+			Map<String, Object> deviceMetrics = new HashMap<String, Object>();
+			deviceMetrics.put("width", 600);
+			deviceMetrics.put("height", 1000);
+			deviceMetrics.put("deviceScaleFactor", 50);
+			deviceMetrics.put("mobile", true);
 
-		// Builds a parameter map for the raw CDP "Emulation.setDeviceMetricsOverride" command.
-		Map<String, Object> deviceMetrics = new HashMap<String, Object>();
-		deviceMetrics.put("width", 600);            // Viewport width in pixels
-		deviceMetrics.put("height", 1000);          // Viewport height in pixels
-		deviceMetrics.put("deviceScaleFactor", 50); // Device pixel ratio / scale factor
-		deviceMetrics.put("mobile", true);          // Enables mobile viewport/emulation behavior
+			// Send the raw protocol command. This bypasses typed Java CDP wrappers.
+			driver.executeCdpCommand("Emulation.setDeviceMetricsOverride", deviceMetrics);
 
-		// Sends the raw CDP command directly to Chrome DevTools Protocol (bypassing typed CDP wrappers).
-		driver.executeCdpCommand("Emulation.setDeviceMetricsOverride", deviceMetrics);
-        
-        driver.manage().window().maximize();
+			// The override controls viewport emulation; maximize does not reverse it.
+			driver.manage().window().maximize();
 
-		// Navigates to the demo app after applying the mobile viewport override.
-		driver.get("https://rahulshettyacademy.com/angularAppdemo/");
+			// Navigate only after the mobile metrics have been applied.
+			driver.get("https://rahulshettyacademy.com/angularAppdemo/");
 
-		// Expands the collapsed mobile navigation menu (.navbar-toggler) on the narrow viewport.
-		driver.findElement(By.cssSelector(".navbar-toggler")).click();
+			// The narrow/mobile layout replaces visible links with this toggle button.
+			driver.findElement(By.cssSelector(".navbar-toggler")).click();
 
-		// Waits 3 seconds for the mobile menu animation/rendering to complete.
-		Thread.sleep(3000);
+			// Allow the menu CSS/Angular animation to finish rendering.
+			Thread.sleep(3000);
 
-		// Clicks the "Library" link inside the opened navigation menu.
-		driver.findElement(By.linkText("Library")).click();
-		// Tip: Consider adding driver.quit() at the end to close the browser and end the session cleanly.
+			// Select the Library route from the opened responsive navigation menu.
+			driver.findElement(By.linkText("Library")).click();
+		} finally {
+			// Close every Chrome window and terminate the ChromeDriver session.
+			driver.quit();
+		}
 	}
 }
